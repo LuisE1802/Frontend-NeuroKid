@@ -1,0 +1,65 @@
+<div class="flex min-h-screen">
+        <aside class="hidden md:flex md:flex-col w-72 bg-white border-r border-gray-200 sticky top-0 h-screen">
+            <div class="h-16 px-5 flex items-center justify-between border-b border-gray-100">
+                  <a routerLink="/" class="flex items-center gap-3">
+                        <img src="assets/images/logo.png" alt="Logo" class="h-9 w-9 rounded-full" />
+                        <span class="text-xl font-bold text-indigo-600">NeuroKid</span>
+                      </a>
+                </div>
+            <nav class="flex-1 overflow-y-auto p-4">
+                  <div class="nk-tabs flex flex-col gap-2" role="tablist">
+                        <button class="nk-tab flex items-center gap-2 w-full justify-start text-left"                
+                    [attr.aria-selected]="activeTab === 'dashboard'" (click)="selectTab('dashboard')">
+                              <mat-icon>bar_chart</mat-icon> <span>Dashboard</span>
+                            </button>
+                        <button class="nk-tab flex items-center gap-2 w-full justify-start text-left"                
+                    [attr.aria-selected]="activeTab === 'disponibilidad'" (click)="selectTab('disponibilidad')">
+                              <mat-icon>watch_later</mat-icon> <span>Disponibilidad</span>
+                            </button>
+                        <button class="nk-tab flex items-center gap-2 w-full justify-start text-left"                
+                    [attr.aria-selected]="activeTab === 'asignaciones'" (click)="selectTab('asignaciones')">
+                              <mat-icon>groups</mat-icon> <span>Asignaciones</span>
+                            </button>
+                        <button class="nk-tab flex items-center gap-2 w-full justify-start text-left"                
+                    [attr.aria-selected]="activeTab === 'citas'" (click)="selectTab('citas')">
+                              <mat-icon>calendar_today</mat-icon> <span>Citas</span>
+                            </button>
+                        <button class="nk-tab flex items-center gap-2 w-full justify-start text-left"                
+                    [attr.aria-selected]="activeTab === 'informes'" (click)="selectTab('informes')">
+                              <mat-icon>article</mat-icon> <span>Informes</span>
+                            </button>
+                              </div>
+                </nav>
+            <div class="p-4 border-t border-gray-100">
+                  <a routerLink="/" class="nk-btn-secondary w-full">
+                        <mat-icon>logout</mat-icon> Salir
+                      </a>
+                </div>
+          </aside>
+
+        <div class="flex-1 flex flex-col">
+            <main class="flex-1 p-4 md:p-8">
+                 
+                  <div *ngIf="activeTab === 'dashboard'">
+                    <h1 class="text-2xl font-bold">¡Hola, Psicólogo!</h1>
+                    <p class="text-gray-600">Resumen de tu actividad y métricas generales.</p>
+                  </div>
+
+              <div *ngIf="activeTab === 'disponibilidad'">
+                    <app-psicologo-disponibilidad-list></app-psicologo-disponibilidad-list>
+                  </div>
+             
+              <div *ngIf="activeTab === 'asignaciones'">
+                        <app-psicologo-asignacion-list></app-psicologo-asignacion-list>
+                  </div>
+             
+              <div *ngIf="activeTab === 'citas'">
+                    <app-psicologo-cita-list></app-psicologo-cita-list>
+                  </div>
+
+              <div *ngIf="activeTab === 'informes'">
+                        <app-psicologo-informe-list></app-psicologo-informe-list>
+                  </div>
+                </main>
+          </div>
+</div>

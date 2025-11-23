@@ -1,0 +1,49 @@
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+  <h2 class="text-2xl font-bold">Gestión de Menores</h2>
+  <button mat-raised-button color="primary" (click)="openAddDialog()" class="nk-btn-primary">
+    <mat-icon>add</mat-icon>
+    Registrar Menor
+  </button>
+</div>
+<br>
+<mat-form-field appearance="outline" class="w-full">
+  <mat-label>Filtrar Menores...</mat-label>
+  <input matInput (keyup)="applyFilter($event)" placeholder="Buscar por nombre...">
+</mat-form-field>
+<br><br>
+
+<div class="nk-card p-0 overflow-hidden">
+  <table mat-table [dataSource]="dsMenores" class="nk-table">
+
+        <ng-container matColumnDef="nombre">
+      <th mat-header-cell *matHeaderCellDef> Nombre </th>
+      <td mat-cell *matCellDef="let m"> {{m.nombre}} {{m.apellido}} </td>
+    </ng-container>
+
+        <ng-container matColumnDef="fechaNacimiento">
+      <th mat-header-cell *matHeaderCellDef> Fecha de Nacimiento </th>
+      <td mat-cell *matCellDef="let m"> {{m.fechaNacimiento | date: 'dd/MM/yyyy'}} </td>
+    </ng-container>
+
+        <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Opciones </th>
+      <td mat-cell *matCellDef="let m" class="flex gap-2">
+        <button mat-icon-button color="primary" (click)="openEditDialog(m)" matTooltip="Editar">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="deleteMenor(m)" matTooltip="Eliminar">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+        <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell text-center" [colSpan]="displayedColumns.length">
+        No tienes menores registrados. Haz clic en "Registrar Menor".
+      </td>
+    </tr>
+  </table>
+</div>

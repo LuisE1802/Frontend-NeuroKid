@@ -1,0 +1,33 @@
+<h2 mat-dialog-title>{{ title }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="addEditForm" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+
+        <mat-form-field appearance="outline" class="md:col-span-1">
+      <mat-label>Día</mat-label>
+      <mat-select formControlName="diaSemana" required>
+        <mat-option *ngFor="let dia of diasSemana" [value]="dia">{{ dia }}</mat-option>
+      </mat-select>
+      <mat-error>Requerido</mat-error>
+    </mat-form-field>
+
+        <mat-form-field appearance="outline" class="md:col-span-1">
+      <mat-label>Hora Inicio</mat-label>
+      <input matInput type="time" formControlName="horaInicio" required>
+      <mat-error>Requerido</mat-error>
+    </mat-form-field>
+    
+        <mat-form-field appearance="outline" class="md:col-span-1">
+      <mat-label>Hora Fin</mat-label>
+      <input matInput type="time" formControlName="horaFin" required>
+      <mat-error>Requerido</mat-error>
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="Grabar()" [disabled]="addEditForm.invalid">
+    <mat-icon>save</mat-icon> Guardar
+  </button>
+</mat-dialog-actions>

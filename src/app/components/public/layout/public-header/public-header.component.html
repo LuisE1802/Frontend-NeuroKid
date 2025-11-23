@@ -1,0 +1,39 @@
+<nav class="bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/70 border-b border-gray-100 fixed w-full z-50"
+     role="navigation" aria-label="Principal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex items-center justify-between h-16">
+            <a routerLink="/" class="flex items-center gap-3 focus-ring" aria-label="Ir al inicio">
+        <img src="assets/images/logo.png" class="h-9 w-9 rounded-full" alt="Logo NeuroKid" />
+        <span class="text-lg sm:text-xl font-bold text-indigo-600">NeuroKid</span>
+      </a>
+
+            <div class="hidden md:flex items-center gap-7">
+        <a href="/#inicio" class="nk-link">Inicio</a>
+        <a href="/#equipo" class="nk-link">Nuestro Equipo</a>
+        <a href="/#soluciones" class="nk-link">Nuestras Soluciones</a>
+        <a href="/#impacto" class="nk-link">Impacto</a>
+        <a href="/#recursos" class="nk-link">Recursos</a>
+        <a routerLink="/login" class="nk-link">Login</a>
+        <a routerLink="/register" class="nk-link nk-cta">Registrarse</a>
+      </div>
+
+            <button (click)="toggleMobileMenu()" class="md:hidden p-2 rounded-lg border border-gray-200 focus-ring"
+              [attr.aria-expanded]="isMobileMenuOpen" aria-controls="navMobile" aria-label="Abrir menú">
+        <mat-icon>{{ isMobileMenuOpen ? 'close' : 'menu' }}</mat-icon>
+      </button>
+    </div>
+  </div>
+
+    <div id="navMobile" class="md:hidden border-t border-gray-100 bg-white" 
+       [class.hidden]="!isMobileMenuOpen" role="menu" aria-label="Menú móvil">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col gap-2">
+      <a role="menuitem" href="/#inicio" (click)="toggleMobileMenu()" class="nk-link-mobile">Inicio</a>
+      <a role="menuitem" href="/#equipo" (click)="toggleMobileMenu()" class="nk-link-mobile">Nuestro Equipo</a>
+      <a role="menuitem" href="/#soluciones" (click)="toggleMobileMenu()" class="nk-link-mobile">Nuestras Soluciones</a>
+      <a role="menuitem" href="/#impacto" (click)="toggleMobileMenu()" class="nk-link-mobile">Impacto</a>
+      <a role="menuitem" href="/#recursos" (click)="toggleMobileMenu()" class="nk-link-mobile">Recursos</a>
+      <a role="menuitem" routerLink="/login" (click)="toggleMobileMenu()" class="nk-link-mobile">Login</a>
+      <a role="menuitem" routerLink="/register" (click)="toggleMobileMenu()" class="nk-link-mobile font-medium text-indigo-600">Registrarse</a>
+    </div>
+  </div>
+</nav>

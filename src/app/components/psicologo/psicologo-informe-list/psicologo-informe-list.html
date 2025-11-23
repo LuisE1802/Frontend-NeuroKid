@@ -1,0 +1,57 @@
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+  <h2 class="text-2xl font-bold">Gestión de Informes</h2>
+  <div class="flex gap-2">
+        <mat-form-field appearance="outline" class="w-full md:w-72">
+      <mat-label>Seleccionar Asignación</mat-label>
+      <mat-select [(ngModel)]="asignacionSeleccionadaId" (ngModelChange)="onAsignacionChange()">
+        <mat-option *ngIf="misAsignaciones.length === 0" disabled>No tiene asignaciones activas</mat-option>
+        <mat-option *ngFor="let asig of misAsignaciones" [value]="asig.asignacionId">
+          Asignación #{{asig.asignacionId}} (Menor: {{asig.menorId}})
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+    
+    <button mat-raised-button color="primary" (click)="openAddDialog()" class="nk-btn-primary" [disabled]="!asignacionSeleccionadaId">
+      <mat-icon>add</mat-icon>
+      Crear Informe
+    </button>
+  </div>
+</div>
+<br>
+
+<div class="nk-card p-0 overflow-hidden">
+  <table mat-table [dataSource]="dsInformes" class="nk-table">
+
+        <ng-container matColumnDef="titulo">
+      <th mat-header-cell *matHeaderCellDef> Título </th>
+      <td mat-cell *matCellDef="let i"> {{i.titulo}} </td>
+    </ng-container>
+
+        <ng-container matColumnDef="fechaCreacion">
+      <th mat-header-cell *matHeaderCellDef> Fecha Creación </th>
+      <td mat-cell *matCellDef="let i"> {{i.fechaCreacion | date: 'dd/MM/yyyy'}} </td>
+    </ng-container>
+    
+        <ng-container matColumnDef="calificacionEficacia">
+      <th mat-header-cell *matHeaderCellDef> Calificación (1-5) </th>
+      <td mat-cell *matCellDef="let i"> {{i.calificacionEficacia}} </td>
+    </ng-container>
+
+        <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Opciones </th>
+      <td mat-cell *matCellDef="let i">
+        <button mat-icon-button color="primary" matTooltip="Descargar PDF (Simulado)">
+          <mat-icon>download</mat-icon>
+        </button>
+      </td>
+    </ng-container> 
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell text-center" [colSpan]="displayedColumns.length">
+        No hay informes para esta asignación.
+      </td>
+    </tr>
+  </table>
+</div>

@@ -1,0 +1,42 @@
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+  <h2 class="text-2xl font-bold">Evaluar Psicólogo</h2>
+</div>
+<br>
+
+<mat-card class="nk-card p-6 max-w-2xl">
+  <form [formGroup]="evaluacionForm" (ngSubmit)="Grabar()" class="grid grid-cols-1 gap-4">
+
+        <mat-form-field appearance="outline">
+      <mat-label>Seleccionar Cita Atendida</mat-label>
+      <mat-select formControlName="citaId" required>
+        <mat-option *ngIf="citasAtendidas.length === 0" disabled>No tiene citas finalizadas para evaluar</mat-option>
+        <mat-option *ngFor="let cita of citasAtendidas" [value]="cita.citaId">
+          {{ cita.fecha | date: 'dd/MM/yy' }} - {{ cita.nombrePsicologo }} ({{ cita.nombreMenor }})
+        </mat-option>
+      </mat-select>
+      <mat-error>Requerido</mat-error>
+    </mat-form-field>
+
+        <mat-form-field appearance="outline">
+      <mat-label>Puntaje (5 = Excelente)</mat-label>
+      <mat-select formControlName="puntaje" required>
+        <mat-option *ngFor="let p of puntajes" [value]="p">
+          {{ p }} - {{ p === 5 ? 'Excelente' : (p === 1 ? 'Deficiente' : '...') }}
+        </mat-option>
+      </mat-select>
+      <mat-error>Requerido</mat-error>
+    </mat-form-field>
+
+        <mat-form-field appearance="outline">
+      <mat-label>Comentario</mat-label>
+      <textarea matInput formControlName="comentario" placeholder="Describe tu experiencia..." required></textarea>
+      <mat-error>Requerido</mat-error>
+    </mat-form-field>
+
+    <div class="flex items-center justify-end gap-2">
+      <button type="submit" mat-raised-button color="primary" class="nk-btn-primary" [disabled]="evaluacionForm.invalid">
+        <mat-icon>send</mat-icon> Enviar Evaluación
+      </button>
+    </div>
+  </form>
+</mat-card>

@@ -1,0 +1,20 @@
+<h2 mat-dialog-title>Atender Cita</h2>
+<p class="text-gray-600 px-6 -mt-4 mb-4 text-sm">Menor: <strong>{{ cita.nombreCompletoMenor }}</strong></p>
+
+<mat-dialog-content>
+  <form [formGroup]="atenderForm">
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Hallazgos y Notas Clínicas</mat-label>
+      <textarea matInput formControlName="hallazgos" rows="5" placeholder="Notas clínicas y observaciones..."></textarea>
+      <mat-error *ngIf="atenderForm.get('hallazgos')?.hasError('required')">Requerido</mat-error>
+    </mat-form-field>
+
+      </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="Grabar()" [disabled]="atenderForm.invalid">
+    <mat-icon>save</mat-icon> Guardar y Marcar Atendida
+  </button>
+</mat-dialog-actions>

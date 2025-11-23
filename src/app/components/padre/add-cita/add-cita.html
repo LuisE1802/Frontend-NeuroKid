@@ -1,0 +1,49 @@
+<h2 mat-dialog-title>{{ title }}</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="addCitaForm" class="grid grid-cols-2 gap-4">
+
+        <mat-form-field appearance="outline" class="col-span-2">
+      <mat-label>Asignación (Menor - Psicólogo)</mat-label>
+      <mat-select formControlName="asignacionId" required>
+        <mat-option *ngIf="misAsignaciones.length === 0" disabled>No tienes asignaciones activas</mat-option>
+                <mat-option *ngFor="let asig of misAsignaciones" [value]="asig.asignacionId">
+          Asignación #{{asig.asignacionId}} (Menor: {{asig.menorId}} - Psicólogo: {{asig.psicologoId}})
+        </mat-option>
+      </mat-select>
+      <mat-error>Requerido</mat-error>
+    </mat-form-field>
+
+        <mat-form-field appearance="outline" class="col-span-2">
+      <mat-label>Fecha</mat-label>
+      <input matInput type="date" formControlName="fecha" required>
+      <mat-error>Requerido</mat-error>
+    </mat-form-field>
+
+        <mat-form-field appearance="outline" class="col-span-1">
+      <mat-label>Hora Inicio</mat-label>
+      <input matInput type="time" formControlName="horaInicio" required>
+      <mat-error>Requerido</mat-error>
+    </mat-form-field>
+    
+        <mat-form-field appearance="outline" class="col-span-1">
+      <mat-label>Hora Fin</mat-label>
+      <input matInput type="time" formControlName="horaFin" required>
+      <mat-error>Requerido</mat-error>
+    </mat-form-field>
+
+        <mat-form-field appearance="outline" class="col-span-2">
+      <mat-label>Motivo de la cita</mat-label>
+      <input matInput formControlName="motivo" required>
+      <mat-error>Requerido</mat-error>
+    </mat-form-field>
+
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  <button mat-button (click)="onCancel()">Cancelar</button>
+  <button mat-raised-button color="primary" (click)="Grabar()" [disabled]="addCitaForm.invalid">
+    <mat-icon>calendar_today</mat-icon> Solicitar
+  </button>
+</mat-dialog-actions>

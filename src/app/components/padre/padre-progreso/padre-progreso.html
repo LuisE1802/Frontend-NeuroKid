@@ -1,0 +1,69 @@
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+  <h2 class="text-2xl font-bold">Progreso</h2>
+  <div class="flex gap-2">
+    <mat-form-field appearance="outline" class="w-full">
+      <mat-label>Seleccionar Menor</mat-label>
+      <mat-select [(ngModel)]="menorSeleccionadoId" (ngModelChange)="onMenorChange()">
+        <mat-option *ngFor="let menor of misMenores" [value]="menor.menorId">
+          {{ menor.nombre }} {{ menor.apellido }}
+        </mat-option>
+        <mat-option *ngIf="misMenores.length === 0" disabled>No hay menores registrados</mat-option>
+      </mat-select>
+    </mat-form-field>
+  </div>
+</div>
+<br>
+
+<div class="grid lg:grid-cols-2 gap-6">
+  <mat-card class="nk-card p-6">
+    <h3 class="font-semibold mb-2">Regulación emocional (Mock Data)</h3>
+    <div class="h-64">
+      <canvas #chartEmocional>El gráfico no pudo cargarse.</canvas>
+    </div>
+  </mat-card>
+  <mat-card class="nk-card p-6">
+    <h3 class="font-semibold mb-2">Desarrollo cognitivo (Mock Data)</h3>
+    <div class="h-64">
+      <canvas #chartCognitivo>El gráfico no pudo cargarse.</canvas>
+    </div>
+  </mat-card>
+</div>
+<br>
+
+<h3 class="text-xl font-semibold mt-8 mb-2">Informes Recientes</h3>
+<div class="nk-card p-0 overflow-hidden">
+  <table mat-table [dataSource]="dsInformes" class="nk-table">
+
+    <ng-container matColumnDef="mes">
+      <th mat-header-cell *matHeaderCellDef> Mes </th>
+      <td mat-cell *matCellDef="let i"> {{i.mes}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="anio">
+      <th mat-header-cell *matHeaderCellDef> Año </th>
+      <td mat-cell *matCellDef="let i"> {{i.anio}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="resumen">
+      <th mat-header-cell *matHeaderCellDef> Resumen </th>
+      <td mat-cell *matCellDef="let i"> {{i.resumen}} </td>
+    </ng-container>
+
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Opciones </th>
+      <td mat-cell *matCellDef="let i">
+        <button mat-icon-button color="primary" matTooltip="Descargar Informe (Simulado)">
+          <mat-icon>download</mat-icon>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    <tr class="mat-row" *matNoDataRow>
+      <td class="mat-cell text-center" [colSpan]="displayedColumns.length">
+        No hay informes disponibles para este menor.
+      </td>
+    </tr>
+  </table>
+</div>

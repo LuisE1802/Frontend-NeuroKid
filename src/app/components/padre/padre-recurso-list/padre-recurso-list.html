@@ -1,0 +1,39 @@
+<div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+  <h2 class="text-2xl font-bold">Recursos Educativos</h2>
+  <mat-form-field appearance="outline" class="w-full md:w-72">
+    <mat-label>Buscar Recursos...</mat-label>
+    <input matInput (keyup)="applyFilter($event)" placeholder="Buscar por título...">
+    <mat-icon matSuffix>search</mat-icon>
+  </mat-form-field>
+</div>
+<br><br>
+
+<div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+  
+  <mat-card *ngFor="let recurso of recursosFiltrados" class="nk-card overflow-hidden card-hover nk-resource-card">
+    <img mat-card-image src="http://static.photos/education/640x360/4" alt="Recurso" class="w-full h-44 object-cover">
+    
+    <mat-card-content class="p-5">
+      <div class="flex items-start justify-between">
+        <h3 class="text-lg font-semibold">{{ recurso.titulo }}</h3>
+        <button mat-icon-button 
+                [color]="recurso.isFavorito ? 'warn' : 'basic'" 
+                (click)="toggleFavorito(recurso)"
+                [matTooltip]="recurso.isFavorito ? 'Quitar de favoritos' : 'Añadir a favoritos'">
+          <mat-icon>{{ recurso.isFavorito ? 'star' : 'star_border' }}</mat-icon>
+        </button>
+      </div>
+      <p class="text-gray-600 mt-1 text-sm">{{ recurso.descripcion }}</p>
+      <div class="nk-resource-actions mt-4 text-sm">
+        <span class="text-gray-500">Link: {{ recurso.link }}</span>
+        <a [href]="recurso.link" target="_blank" mat-button color="primary">
+          <mat-icon>launch</mat-icon> Ver
+        </a>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <div *ngIf="recursosFiltrados.length === 0" class="col-span-full text-center text-gray-500 py-8">
+    No se encontraron recursos.
+  </div>
+</div>
